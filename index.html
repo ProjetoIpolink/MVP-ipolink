@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ipolink - Conecte-se ao Turismo Local de Iporanga</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary-green: #4C704B; 
+            --color-secondary-brown: #8B5E3C;
+            --color-text-strong-on-light: #1C1C1C; 
+            --color-text-light-on-dark: #E0E0E0;  
+            --color-text-white-pure: #FFFFFF; 
+            --color-background-content-white: #FFFFFF; 
+            --color-highlight-yellow: #FFD700;
+            --color-hero-green-dark: #3A5A39; 
+            --color-background-main-dark-green: #2A3D2A; 
+        }
+        body { font-family: 'Inter', sans-serif; background-color: var(--color-background-main-dark-green); color: var(--color-text-light-on-dark); }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+        .scroll-animate { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .scroll-animate.is-visible { opacity: 1; transform: translateY(0); }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #4A5568; } 
+        ::-webkit-scrollbar-thumb { background: var(--color-primary-green); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--color-hero-green-dark); }
+        html { scroll-behavior: smooth; }
+        .page-section { padding-top: 4rem; padding-bottom: 4rem; }
+        @media (min-width: 768px) { .page-section { padding-top: 6rem; padding-bottom: 6rem; } }
+        .accordion-icon.rotate-180, #more-menu-icon.rotate-180 { transform: rotate(180deg); }
+        .nav-link i { margin-right: 0.4rem; }
+        .accordion-content { transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out; overflow: hidden; }
+        .scroller[data-animated="true"] { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent); mask: linear-gradient(90deg, transparent, white 20%, white 80%, transparent); }
+        @keyframes scroll { to { transform: translate(calc(-50% - 1rem)); } }
+        .scroller-inner { display: flex; gap: 2rem; width: max-content; flex-wrap: nowrap; animation: scroll 40s linear infinite; }
+        .scroller[data-animated="true"]:hover .scroller-inner { animation-play-state: paused; }
+        #caves-guide-content {
+            transition: max-height 0.7s ease-in-out, opacity 0.5s ease-in-out;
+            overflow: hidden;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-green': 'var(--color-primary-green)', 'secondary-brown': 'var(--color-secondary-brown)', 'text-strong-on-light': 'var(--color-text-strong-on-light)',
+                        'text-light-on-dark': 'var(--color-text-light-on-dark)', 'text-white-pure': 'var(--color-text-white-pure)', 'highlight-yellow': 'var(--color-highlight-yellow)',
+                        'hero-green-dark': 'var(--color-hero-green-dark)', 'main-dark-green': 'var(--color-background-main-dark-green)', 'content-white': 'var(--color-background-content-white)'
+                    },
+                    fontFamily: { 'sans': ['Inter', 'sans-serif'], 'poppins': ['Poppins', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-main-dark-green text-text-light-on-dark antialiased">
+
+    <header id="header" class="bg-content-white py-4 shadow-md sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 lg:px-8 flex justify-between items-center">
+            <a href="#inicio" class="font-poppins text-2xl sm:text-3xl font-bold nav-link" id="text-logo" data-target="content-explorar">
+                <span class="text-secondary-brown">ipo</span><span class="text-primary-green">link</span>
+            </a>
+            <nav class="hidden lg:flex items-center space-x-6">
+                <a href="#inicio" data-target="content-explorar" class="nav-link text-text-strong-on-light hover:text-primary-green font-medium transition-colors flex items-center"><i class="fas fa-home"></i> Início</a>
+                <a href="#conheca-iporanga" data-target="content-conheca-iporanga" class="nav-link text-text-strong-on-light hover:text-primary-green font-medium transition-colors flex items-center"><i class="fas fa-map-signs"></i> Conheça Iporanga</a>
+                <a href="#servicos" data-target="content-servicos" class="nav-link text-text-strong-on-light hover:text-primary-green font-medium transition-colors flex items-center"><i class="fas fa-concierge-bell"></i> Serviços Locais</a>
+                <a href="#produtos" data-target="content-produtos" class="nav-link text-text-strong-on-light hover:text-primary-green font-medium transition-colors flex items-center"><i class="fas fa-shopping-bag"></i> Produtos Locais</a>
+                <a href="#conquistas" data-target="content-conquistas" class="nav-link text-text-strong-on-light hover:text-primary-green font-medium transition-colors flex items-center"><i class="fas fa-trophy"></i> Conquistas</a>
+                <div class="relative" id="more-menu-container">
+                    <button id="more-menu-button" class="text-text-strong-on-light hover:text-primary-green font-medium transition-colors flex items-center"> Mais <i id="more-menu-icon" class="fas fa-chevron-down ml-2 text-xs transition-transform duration-200"></i> </button>
+                    <div id="more-menu-dropdown" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-md shadow-lg py-1 z-20 border border-gray-200">
+                        <a href="#apoio" data-target="content-apoiadores" class="nav-link text-text-strong-on-light hover:bg-gray-100 block px-4 py-2 text-sm flex items-center"><i class="fas fa-hands-helping fa-fw"></i> Mural de Apoio</a>
+                        <a href="#talentos" data-target="content-talentos" class="nav-link text-text-strong-on-light hover:bg-gray-100 block px-4 py-2 text-sm flex items-center"><i class="fas fa-star fa-fw"></i> Talentos da Terra</a>
+                        <a href="#duvidas" data-target="content-duvidas" class="nav-link text-text-strong-on-light hover:bg-gray-100 block px-4 py-2 text-sm flex items-center"><i class="fas fa-question-circle fa-fw"></i> Dúvidas?</a>
+                        <a href="#telefones" data-target="content-telefones" class="nav-link text-text-strong-on-light hover:bg-gray-100 block px-4 py-2 text-sm flex items-center"><i class="fas fa-phone-alt fa-fw"></i> Telefones Úteis</a>
+                    </div>
+                </div>
+            </nav>
+            <button id="hamburger-menu" class="lg:hidden text-3xl text-text-strong-on-light"> <i class="fas fa-bars"></i> </button>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden absolute top-full left-0 w-full bg-content-white shadow-xl rounded-b-lg overflow-hidden">
+             <a href="#inicio" data-target="content-explorar" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-home mr-2"></i>Início</a>
+             <a href="#conheca-iporanga" data-target="content-conheca-iporanga" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-map-signs mr-2"></i>Conheça Iporanga</a>
+             <a href="#servicos" data-target="content-servicos" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-concierge-bell mr-2"></i>Serviços Locais</a>
+             <a href="#produtos" data-target="content-produtos" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-shopping-bag mr-2"></i>Produtos Locais</a>
+             <a href="#conquistas" data-target="content-conquistas" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-trophy mr-2"></i>Conquistas</a>
+             <a href="#apoio" data-target="content-apoiadores" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-hands-helping mr-2"></i>Mural de Apoio</a>
+             <a href="#talentos" data-target="content-talentos" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-star mr-2"></i>Talentos da Terra</a>
+             <a href="#duvidas" data-target="content-duvidas" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-question-circle mr-2"></i>Dúvidas?</a>
+             <a href="#telefones" data-target="content-telefones" class="nav-link block py-3 px-5 text-text-strong-on-light hover:bg-gray-100 transition-colors flex items-center justify-center"><i class="fas fa-phone-alt mr-2"></i>Telefones Úteis</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- PÁGINA INÍCIO -->
+        <section id="content-explorar" class="page-content">
+            <!-- 1. Hero Section -->
+            <div class="bg-main-dark-green text-center py-20 px-4 scroll-animate">
+                <h1 class="text-4xl md:text-5xl font-extrabold font-poppins text-text-white-pure">Conecte-se ao Turismo Local de Iporanga</h1>
+                <p class="mt-4 max-w-2xl mx-auto text-lg text-text-light-on-dark">Uma plataforma para fortalecer o comércio, valorizar os talentos da terra e oferecer experiências autênticas em meio à natureza exuberante de Iporanga.</p>
+                <a href="#servicos" data-target="content-servicos" class="nav-link mt-8 inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105">Explorar Agora</a>
+            </div>
+
+            <!-- 2. Destaque da Semana -->
+            <div class="bg-hero-green-dark py-12 px-4 scroll-animate">
+                <div class="container mx-auto text-center">
+                    <h2 class="text-3xl font-bold text-white mb-4">Destaque da Semana</h2>
+                    <div class="bg-gray-700 rounded-lg p-8 max-w-4xl mx-auto text-white">
+                        <p>Anuncie aqui! Espaço premium para eventos, promoções de feriado ou um parceiro que queira máxima visibilidade. <a href="#apoio" data-target="content-apoiadores" class="nav-link font-bold text-highlight-yellow hover:underline">Saiba mais</a>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Destaques do Mês -->
+            <div class="bg-content-white text-text-strong-on-light page-section">
+                <div class="container mx-auto px-4 lg:px-8">
+                    <div class="text-center mb-12 scroll-animate">
+                        <h2 class="text-3xl md:text-4xl font-bold text-primary-green">Destaques do Mês</h2>
+                        <p class="mt-2 text-lg">Uma amostra do que você encontra em Iporanga.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="text-center bg-gray-50 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 scroll-animate">
+                            <div class="p-6">
+                                <h3 class="text-2xl font-bold text-secondary-brown mb-2">Pousada Aconchego</h3>
+                                <p>Relaxe em meio à natureza com o conforto que você merece. Ideal para famílias e casais.</p>
+                                <a href="#" class="text-primary-green mt-4 inline-block font-semibold">Ver Mais <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center bg-gray-50 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 scroll-animate" style="animation-delay: 0.2s;">
+                             <div class="p-6">
+                                <h3 class="text-2xl font-bold text-secondary-brown mb-2">Guia João da Trilha</h3>
+                                <p>Explore as cavernas e cachoeiras com segurança e conhecimento. Uma aventura inesquecível.</p>
+                                <a href="#" class="text-primary-green mt-4 inline-block font-semibold">Ver Mais <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                        <div class="text-center bg-gray-50 rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 scroll-animate" style="animation-delay: 0.4s;">
+                             <div class="p-6">
+                                <h3 class="text-2xl font-bold text-secondary-brown mb-2">Artesanato da Terra</h3>
+                                <p>Leve um pedaço de Iporanga com você. Peças únicas feitas por artesãos locais.</p>
+                                <a href="#" class="text-primary-green mt-4 inline-block font-semibold">Ver Mais <i class="fas fa-arrow-right ml-1"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Nossos Parceiros -->
+            <div class="py-12 scroll-animate">
+                <div class="container mx-auto px-4">
+                    <h2 class="text-center text-3xl font-bold text-white mb-8">Nossos Parceiros</h2>
+                    <div class="scroller" data-animated="true">
+                        <div class="scroller-inner">
+                            <img src="https://via.placeholder.com/150x80/CBD5E0/4A5568?text=Parceiro+1" alt="Logo Parceiro 1" class="h-20 grayscale hover:grayscale-0 transition-all">
+                            <img src="https://via.placeholder.com/150x80/CBD5E0/4A5568?text=Parceiro+2" alt="Logo Parceiro 2" class="h-20 grayscale hover:grayscale-0 transition-all">
+                            <img src="https://via.placeholder.com/150x80/CBD5E0/4A5568?text=Parceiro+3" alt="Logo Parceiro 3" class="h-20 grayscale hover:grayscale-0 transition-all">
+                            <img src="https://via.placeholder.com/150x80/CBD5E0/4A5568?text=Parceiro+4" alt="Logo Parceiro 4" class="h-20 grayscale hover:grayscale-0 transition-all">
+                            <img src="https://via.placeholder.com/150x80/CBD5E0/4A5568?text=Parceiro+5" alt="Logo Parceiro 5" class="h-20 grayscale hover:grayscale-0 transition-all">
+                            <img src="https://via.placeholder.com/150x80/CBD5E0/4A5568?text=Parceiro+6" alt="Logo Parceiro 6" class="h-20 grayscale hover:grayscale-0 transition-all">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+       
+        <!-- PÁGINA CONHEÇA IPORANGA -->
+        <section id="content-conheca-iporanga" class="page-content hidden bg-content-white text-text-strong-on-light page-section">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-12 scroll-animate">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary-green">Conheça Iporanga</h2>
+                    <p class="mt-4 text-xl text-secondary-brown font-semibold">🌿 Natureza viva, histórias antigas e mistérios do Vale</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-10 text-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-3">🕰️ Uma história que começa cedo, bem antes das estradas</h3>
+                        <p class="text-lg leading-relaxed">Você sabia que por volta de 1556 já havia sinais da presença de exploradores europeus por aqui? É isso mesmo! Antes mesmo de se falar em cidades, o que hoje chamamos de Iporanga já atraía aventureiros que desbravavam o interior pela mata densa, em busca de ouro, abrigo e caminhos novos. Mas foi em 1576, com a expedição de Garcia Rodrigues Paes e outros bandeirantes saindo de Cananéia, que nasceu o Garimpo de Santo Antônio – considerado o embrião da cidade.</p>
+                        <p class="mt-4 text-lg leading-relaxed">A região viveu intensamente o ciclo do ouro e, ao longo do tempo, virou ponto de pouso, rota comercial e centro de atividades ligadas à agricultura e à produção artesanal. Já pensou? A gente anda hoje pelas mesmas trilhas onde circulavam aventureiros carregando pepitas, farinha de mandioca e sonhos!</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-3">🏞️ Onde o rio é bonito até no nome</h3>
+                        <p class="text-lg leading-relaxed">Iporanga, no idioma tupi, quer dizer “rio bonito” – e não é exagero. O município está cravado entre morros verdes, rios cristalinos e trilhas que serpenteiam pela Mata Atlântica preservada, com mais de 90% da área protegida por parques e reservas. A cidade está à margem do Rio Ribeira de Iguape, bem onde ele encontra o Ribeirão Iporanga — um ponto de encontro perfeito para a natureza mostrar tudo o que tem de melhor.</p>
+                        <p class="mt-4 text-lg leading-relaxed">E não para por aí: o PETAR – Parque Estadual Turístico do Alto Ribeira, que cobre boa parte do município, é um dos maiores tesouros ambientais do Brasil. Com mais de 350 cavernas catalogadas, Iporanga ganhou o título de Capital das Cavernas — e com justiça! É aventura pra todo lado, com paredões de calcário, salões subterrâneos imensos e até rios que correm por dentro da terra.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-3">🕳️ As cavernas mais incríveis do Brasil? Estão aqui!</h3>
+                        <p class="text-lg leading-relaxed">Se você gosta de explorar o desconhecido, prepare-se: Iporanga é o lugar ideal. Algumas das cavernas mais visitadas do país estão aqui — e cada uma tem seu charme:</p>
+                        <ul class="mt-4 text-lg list-none space-y-2">
+                            <li><strong class="text-primary-green">Caverna Santana:</strong> com quase 5 km de extensão, é famosa por suas formações geológicas e trilhas internas. Um passeio por lá parece viagem a outro planeta.</li>
+                            <li><strong class="text-primary-green">Caverna do Couto e Morro Preto:</strong> acessíveis e cheias de histórias. A do Couto tem até cachoeira logo na entrada!</li>
+                            <li><strong class="text-primary-green">Caverna Água Suja:</strong> não se assuste com o nome — o lugar é espetacular, cheio de rios subterrâneos e passagens molhadas.</li>
+                            <li><strong class="text-primary-green">Gruta Casa de Pedra:</strong> e atenção: seu portal tem 215 metros de altura, considerado o maior do mundo. Um colosso da natureza.</li>
+                        </ul>
+                         <p class="mt-4 text-lg leading-relaxed">Dá pra fazer trilha, nadar em cachoeiras, ver formações rochosas milenares e, com sorte, encontrar fósseis ou arte rupestre. Legal, né?</p>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <button id="read-more-caves-btn" class="inline-block bg-primary-green hover:bg-hero-green-dark text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105">
+                            <i class="fas fa-book-open mr-2"></i> Ler Guia Completo das Cavernas
+                        </button>
+                    </div>
+                    
+                    <div id="caves-guide-content" class="hidden max-h-0 opacity-0">
+                        <div class="mt-12 pt-10 border-t-2 border-primary-green text-left space-y-8">
+                            <h2 class="text-3xl font-bold text-primary-green text-center">O Guia Rápido das Cavernas</h2>
+                            
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-secondary-brown border-b pb-2">Um Universo Subterrâneo</h3>
+                                <p>O que torna o PETAR uma lenda é sua espantosa concentração de cavernas. Em seus 35.712 hectares, foram catalogadas mais de 300 cavidades subterrâneas. No entanto, este vasto universo é extremamente frágil. Em uma decisão que equilibra o turismo e a preservação, apenas um seleto grupo de 12 cavernas está oficialmente aberto à visitação pública.</p>
+                                <p>As cavernas são monumentos esculpidos pela paciência da água e do tempo. Quando a água rica em minerais goteja do teto, ela deposita minúsculos cristais de calcita, formando as famosas decorações conhecidas como espeleotemas:</p>
+                                <ul class="list-disc list-inside ml-4 space-y-2">
+                                    <li><strong>Estalactites:</strong> Formam-se no teto, crescendo para baixo.</li>
+                                    <li><strong>Estalagmites:</strong> Crescem a partir do chão.</li>
+                                    <li><strong>Colunas:</strong> A união de uma estalactite e uma estalagmite.</li>
+                                    <li><strong>Cortinas:</strong> Formam-se quando a água escorre por uma parede inclinada.</li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-secondary-brown border-b pb-2">Planejamento Essencial</h3>
+                                <ul class="list-disc list-inside ml-4 space-y-2">
+                                    <li><strong>Regras:</strong> É obrigatório o uso de calça comprida, camiseta com manga e calçado fechado. O uso de capacete e lanterna individual também é indispensável.</li>
+                                    <li><strong>Guia Obrigatório:</strong> A contratação de um monitor ambiental local credenciado é obrigatória para todas as cavernas. Isso garante sua segurança, enriquece a experiência e apoia a economia local.</li>
+                                    <li><strong>Ingressos:</strong> Compre com antecedência, especialmente para feriados e fins de semana, pois as vagas são limitadas.</li>
+                                </ul>
+                            </div>
+
+                            <div class="space-y-6">
+                                <h3 class="text-2xl font-bold text-secondary-brown border-b pb-2">As Principais Cavernas</h3>
+                                <div class="overflow-x-auto">
+                                    <table class="w-full text-sm text-left text-gray-700 bg-gray-50 rounded-lg">
+                                        <thead class="text-xs text-gray-800 uppercase bg-gray-200">
+                                            <tr>
+                                                <th scope="col" class="px-6 py-3">Caverna</th>
+                                                <th scope="col" class="px-6 py-3">Núcleo</th>
+                                                <th scope="col" class="px-6 py-3">Dificuldade</th>
+                                                <th scope="col" class="px-6 py-3">Destaque</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b"><td class="px-6 py-4">Santana</td><td class="px-6 py-4">Santana</td><td class="px-6 py-4">Fácil</td><td class="px-6 py-4">A mais ornamentada, com passarelas.</td></tr>
+                                            <tr class="border-b"><td class="px-6 py-4">Morro Preto</td><td class="px-6 py-4">Santana</td><td class="px-6 py-4">Média</td><td class="px-6 py-4">Portal monumental e sítio arqueológico.</td></tr>
+                                            <tr class="border-b"><td class="px-6 py-4">Couto</td><td class="px-6 py-4">Santana</td><td class="px-6 py-4">Média</td><td class="px-6 py-4">Travessia com cachoeira no final.</td></tr>
+                                            <tr class="border-b"><td class="px-6 py-4">Água Suja</td><td class="px-6 py-4">Santana</td><td class="px-6 py-4">Difícil</td><td class="px-6 py-4">Caminhada de 800m dentro do rio.</td></tr>
+                                            <tr class="border-b"><td class="px-6 py-4">Ouro Grosso</td><td class="px-6 py-4">Ouro Grosso</td><td class="px-6 py-4">Difícil</td><td class="px-6 py-4">Roteiro "esportivo" com subida de cachoeiras.</td></tr>
+                                            <tr class="border-b"><td class="px-6 py-4">Alambari de Baixo</td><td class="px-6 py-4">Ouro Grosso</td><td class="px-6 py-4">Média</td><td class="px-6 py-4">Travessia de rio subterrâneo.</td></tr>
+                                            <tr class="border-b"><td class="px-6 py-4">Temimina</td><td class="px-6 py-4">Caboclos</td><td class="px-6 py-4">Muito Difícil</td><td class="px-6 py-4">Salões gigantescos e claraboias (trilha longa).</td></tr>
+                                            <tr><td class="px-6 py-4">Casa de Pedra</td><td class="px-6 py-4">Casa de Pedra</td><td class="px-6 py-4">Média (trilha)</td><td class="px-6 py-4">Maior pórtico de caverna do mundo (215m).</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-3">🌱 Cultura viva e tradições que resistem ao tempo</h3>
+                        <p class="text-lg leading-relaxed">Aqui em Iporanga, a cultura pulsa forte. Quilombolas, caiçaras, agricultores e antigos moradores mantêm vivos os saberes tradicionais da região. Você encontra artesanato de palha, remédios naturais, culinária local e um modo de vida que resiste com orgulho ao tempo.</p>
+                        <p class="mt-4 text-lg leading-relaxed">O centro histórico guarda casarões coloniais, igrejas antigas e becos que contam histórias. Tudo isso em meio a ruas tranquilas e um céu noturno que, com baixíssima poluição luminosa, vira um convite à observação de estrelas.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-3">👻 Lendas que atravessam gerações</h3>
+                        <p class="text-lg leading-relaxed">E como toda cidade com alma, Iporanga tem seus mistérios... Por aqui, moradores contam causos de luzes estranhas, sons vindos da mata, sombras que desaparecem entre as árvores e até OVNIs sobrevoando o PETAR. Pode acreditar ou não — mas que dá um friozinho na espinha, dá!</p>
+                        <p class="mt-4 text-lg italic text-primary-green">🧙‍♂️ Em breve, vamos trazer aqui as lendas contadas pelos próprios moradores. Tem coisa boa vindo aí.</p>
+                    </div>
+                    <div class="pt-8 border-t border-gray-200">
+                        <h3 class="text-xl font-bold text-secondary-brown mb-4">📚 Fontes e links:</h3>
+                        <ul class="space-y-3 text-center text-lg">
+                            <li><a href="https://iporanga.sp.gov.br/ipotur/historia-do-municipio/" target="_blank" class="text-primary-green hover:underline">História do município (Prefeitura de Iporanga)</a></li>
+                            <li><a href="https://iporanga.sp.gov.br/ipotur/dados-geograficos/" target="_blank" class="text-primary-green hover:underline">Dados geográficos (Prefeitura de Iporanga)</a></li>
+                            <li><a href="https://www.saopaulo.sp.gov.br/spnoticias/ultimas-noticias/conheca-iporanga-e-suas-maravilhosas-cavernas/" target="_blank" class="text-primary-green hover:underline">SP Notícias (Governo de SP)</a></li>
+                            <li><a href="https://www.primerevista.com.br/post/iporanga-a-capital-das-cavernas-36" target="_blank" class="text-primary-green hover:underline">Prime Revista – Iporanga, a Capital das Cavernas</a></li>
+                            <li><a href="https://registrodiario.com.br/noticia/3300/iporanga-a-cidade-das-cavernas-no-vale-do-ribeira" target="_blank" class="text-primary-green hover:underline">Registro Diário – Turismo em Iporanga</a></li>
+                            <li><a href="https://pt.wikipedia.org/wiki/Iporanga" target="_blank" class="text-primary-green hover:underline">Wikipedia – Iporanga (SP)</a></li>
+                            <li><a href="https://pt.wikipedia.org/wiki/Caverna_Santana" target="_blank" class="text-primary-green hover:underline">Wikipedia – Caverna Santana</a></li>
+                            <li><a href="https://pt.wikipedia.org/wiki/Vale_do_Ribeira" target="_blank" class="text-primary-green hover:underline">Wikipedia – Vale do Ribeira</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA SERVIÇOS LOCAIS -->
+        <section id="content-servicos" class="page-content hidden page-section">
+             <div class="container mx-auto px-4 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Serviços Locais</h2>
+                <p class="text-lg text-text-light-on-dark mb-12 max-w-2xl mx-auto">Encontre o que precisa para sua aventura em Iporanga. Escolha uma categoria para começar.</p>
+                
+                <div id="servicos-selecao" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <div id="btn-estabelecimentos" class="bg-hero-green-dark p-8 rounded-lg shadow-lg cursor-pointer transform hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center justify-center">
+                        <i class="fas fa-store fa-3x mb-4 text-highlight-yellow"></i>
+                        <h3 class="text-2xl font-bold text-white">Estabelecimentos</h3>
+                        <p class="text-text-light-on-dark mt-2">Pousadas, mercados e lojas.</p>
+                    </div>
+                    <div id="btn-guias" class="bg-hero-green-dark p-8 rounded-lg shadow-lg cursor-pointer transform hover:-translate-y-2 transition-transform duration-300 flex flex-col items-center justify-center">
+                        <i class="fas fa-hiking fa-3x mb-4 text-highlight-yellow"></i>
+                        <h3 class="text-2xl font-bold text-white">Guias Locais</h3>
+                        <p class="text-text-light-on-dark mt-2">Explore com segurança e conhecimento.</p>
+                    </div>
+                </div>
+
+                <div id="content-estabelecimentos" class="hidden">
+                    <button id="btn-voltar-servicos-1" class="mb-8 inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-2 px-6 rounded-full transition-transform transform hover:scale-105"><i class="fas fa-arrow-left mr-2"></i>Voltar</button>
+                    <div class="grid md:grid-cols-1 lg:grid-cols-2 gap-8 text-left">
+                        <!-- Card Pousada -->
+                        <div class="bg-content-white text-text-strong-on-light rounded-lg shadow-lg overflow-hidden flex flex-col sm:flex-row">
+                            <img src="https://placehold.co/400x400/4C704B/FFFFFF?text=Pousada" alt="Foto da Pousada Recanto Verde" class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                            <div class="p-6 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary-green">Pousada Recanto Verde</h3>
+                                    <p class="text-sm text-gray-600 mb-4">Seu refúgio na natureza com conforto e hospitalidade.</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-map-marker-alt fa-fw mr-2 text-secondary-brown"></i> Bairro da Serra, a 2km do Núcleo Santana</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-phone fa-fw mr-2 text-secondary-brown"></i> (15) 99999-1111</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t flex justify-around">
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card Mercado -->
+                        <div class="bg-content-white text-text-strong-on-light rounded-lg shadow-lg overflow-hidden flex flex-col sm:flex-row">
+                            <img src="https://placehold.co/400x400/8B5E3C/FFFFFF?text=Mercado" alt="Foto do Mercado do Vale" class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                            <div class="p-6 flex flex-col justify-between">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary-green">Mercado do Vale</h3>
+                                    <p class="text-sm text-gray-600 mb-4">Tudo para sua estadia, de lanches a itens essenciais.</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-map-marker-alt fa-fw mr-2 text-secondary-brown"></i> Centro, Iporanga-SP</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-phone fa-fw mr-2 text-secondary-brown"></i> (15) 99999-2222</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t flex justify-around">
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-gray-300 cursor-not-allowed"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card Lojinha -->
+                        <div class="bg-content-white text-text-strong-on-light rounded-lg shadow-lg overflow-hidden flex flex-col sm:flex-row lg:col-span-2">
+                            <img src="https://placehold.co/400x400/FFD700/1C1C1C?text=Loja" alt="Foto da loja Lembranças da Terra" class="w-full sm:w-48 h-48 sm:h-auto object-cover">
+                            <div class="p-6 flex flex-col justify-between flex-1">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary-green">Lembranças da Terra</h3>
+                                    <p class="text-sm text-gray-600 mb-4">Artesanato, doces e as melhores lembranças para levar um pedaço de Iporanga com você.</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-map-marker-alt fa-fw mr-2 text-secondary-brown"></i> Praça Central, Iporanga-SP</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-phone fa-fw mr-2 text-secondary-brown"></i> (15) 99999-3333</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t flex justify-around">
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="content-guias" class="hidden">
+                    <button id="btn-voltar-servicos-2" class="mb-8 inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-2 px-6 rounded-full transition-transform transform hover:scale-105"><i class="fas fa-arrow-left mr-2"></i>Voltar</button>
+                    <div class="max-w-2xl mx-auto text-left space-y-8">
+                        <!-- Card Guia 1 -->
+                        <div class="bg-content-white text-text-strong-on-light rounded-lg shadow-lg overflow-hidden md:flex">
+                            <img src="https://placehold.co/400x400/3A5A39/FFFFFF?text=Jonas" alt="Foto do Guia Jonas" class="w-full h-48 object-cover md:w-48">
+                            <div class="p-6 flex flex-col justify-between flex-1">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary-green">Jonas da Trilha</h3>
+                                    <p class="text-sm text-secondary-brown font-semibold mb-2">12 anos de experiência</p>
+                                    <p class="text-sm text-gray-600 mb-4"><strong class="font-semibold">Especialidade:</strong> Espeleologia, observação de aves e história local. Conhece os lugares que só os nativos sabem.</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-phone fa-fw mr-2 text-secondary-brown"></i> (15) 99999-4444</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t flex justify-around">
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" class="text-2xl text-gray-300 cursor-not-allowed"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card Guia 2 -->
+                        <div class="bg-content-white text-text-strong-on-light rounded-lg shadow-lg overflow-hidden md:flex">
+                            <img src="https://placehold.co/400x400/4C704B/FFFFFF?text=Ana" alt="Foto da Guia Ana" class="w-full h-48 object-cover md:w-48">
+                            <div class="p-6 flex flex-col justify-between flex-1">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary-green">Ana da Mata</h3>
+                                    <p class="text-sm text-secondary-brown font-semibold mb-2">5 anos de experiência</p>
+                                    <p class="text-sm text-gray-600 mb-4"><strong class="font-semibold">Especialidade:</strong> Trilhas leves, botânica e passeios educativos para famílias. Ótima com crianças.</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-phone fa-fw mr-2 text-secondary-brown"></i> (15) 99999-5555</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t flex justify-around">
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Card Guia 3 -->
+                        <div class="bg-content-white text-text-strong-on-light rounded-lg shadow-lg overflow-hidden md:flex">
+                            <img src="https://placehold.co/400x400/8B5E3C/FFFFFF?text=Pedro" alt="Foto do Guia Pedro" class="w-full h-48 object-cover md:w-48">
+                            <div class="p-6 flex flex-col justify-between flex-1">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary-green">Pedro Rocha</h3>
+                                    <p class="text-sm text-secondary-brown font-semibold mb-2">3 anos de experiência</p>
+                                    <p class="text-sm text-gray-600 mb-4"><strong class="font-semibold">Especialidade:</strong> Aventura radical. Focado em rapel, cascading (rapel em cachoeiras) e boia-cross.</p>
+                                    <p class="mb-2 flex items-center text-sm"><i class="fas fa-phone fa-fw mr-2 text-secondary-brown"></i> (15) 99999-6666</p>
+                                </div>
+                                <div class="mt-4 pt-4 border-t flex justify-around">
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#" target="_blank" class="text-2xl text-secondary-brown hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                                    <a href="#" class="text-2xl text-gray-300 cursor-not-allowed"><i class="fas fa-globe"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-hero-green-dark p-8 rounded-lg max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-bold text-highlight-yellow mb-3">Você é um comerciante ou guia local?</h3>
+                    <p class="text-text-white-pure mb-4">Cadastre seu serviço gratuitamente e faça parte do ecossistema Ipolink!</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe_UpF4dC4A05z3g_FvH_4U4Q8g8J3K6XwW1E5R7y5R_zW2Lw/viewform" target="_blank" class="inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">Cadastrar Agora</a>
+                </div>
+             </div>
+        </section>
+
+        <!-- PÁGINA PRODUTOS LOCAIS -->
+        <section id="content-produtos" class="page-content hidden page-section bg-content-white text-text-strong-on-light">
+             <div class="container mx-auto px-4 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-green mb-4">Produtos Locais</h2>
+                <p class="text-lg text-gray-700 mb-12 max-w-2xl mx-auto">Leve um pedaço de Iporanga com você. Conheça os sabores e a arte da nossa terra.</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Card Produto: Palmito -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://placehold.co/400x400/4C704B/FFFFFF?text=Palmito" alt="Pote de Palmito Pupunha" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-green">Palmito Pupunha em Conserva</h3>
+                                <p class="text-sm text-gray-600 mt-2">Direto do produtor para sua mesa. Macio, saboroso e sustentável.</p>
+                                <p class="text-lg font-bold text-secondary-brown mt-4">R$ 35,00</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t">
+                                <p class="text-xs text-gray-500 mb-2">Vendido por: Sítio Água Clara</p>
+                                <a href="https://wa.me/5515999997777" target="_blank" class="w-full inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-sm"><i class="fab fa-whatsapp mr-2"></i>Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card Produto: Camiseta -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://placehold.co/400x400/1C1C1C/FFFFFF?text=Eu+❤️+Iporanga" alt="Camiseta Eu amo Iporanga" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-green">Camiseta "Eu ❤️ Iporanga"</h3>
+                                <p class="text-sm text-gray-600 mt-2">Leve o amor por Iporanga no peito. 100% algodão.</p>
+                                <p class="text-lg font-bold text-secondary-brown mt-4">R$ 50,00</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t">
+                                <p class="text-xs text-gray-500 mb-2">Vendido por: Lembranças da Terra</p>
+                                <a href="https://wa.me/5515999993333" target="_blank" class="w-full inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-sm"><i class="fab fa-whatsapp mr-2"></i>Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card Produto: Chaveiro -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://placehold.co/400x400/8B5E3C/FFFFFF?text=Chaveiro" alt="Chaveiro de Madeira" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-green">Chaveiro Artesanal</h3>
+                                <p class="text-sm text-gray-600 mt-2">Pequenas obras de arte em madeira de reflorestamento, inspiradas na fauna local.</p>
+                                <p class="text-lg font-bold text-secondary-brown mt-4">R$ 20,00</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t">
+                                <p class="text-xs text-gray-500 mb-2">Vendido por: Artes do Vale</p>
+                                <a href="https://wa.me/5515999998888" target="_blank" class="w-full inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-sm"><i class="fab fa-whatsapp mr-2"></i>Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card Produto: Caneca -->
+                    <div class="bg-gray-50 rounded-lg shadow-lg overflow-hidden flex flex-col">
+                        <img src="https://placehold.co/400x400/FFD700/1C1C1C?text=Caneca" alt="Caneca do PETAR" class="w-full h-48 object-cover">
+                        <div class="p-6 flex flex-col flex-1 justify-between">
+                            <div>
+                                <h3 class="text-xl font-bold text-primary-green">Caneca PETAR</h3>
+                                <p class="text-sm text-gray-600 mt-2">Para seu café da manhã ter o gostinho de aventura. Estampas exclusivas.</p>
+                                <p class="text-lg font-bold text-secondary-brown mt-4">R$ 40,00</p>
+                            </div>
+                            <div class="mt-4 pt-4 border-t">
+                                <p class="text-xs text-gray-500 mb-2">Vendido por: Lembranças da Terra</p>
+                                <a href="https://wa.me/5515999993333" target="_blank" class="w-full inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-full text-sm"><i class="fab fa-whatsapp mr-2"></i>Comprar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 bg-gray-100 p-8 rounded-lg max-w-2xl mx-auto">
+                    <h3 class="text-2xl font-bold text-primary-green mb-3">Você é um produtor local?</h3>
+                    <p class="text-gray-700 mb-4">Cadastre seus produtos gratuitamente e mostre o seu talento para todo o Brasil!</p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe_UpF4dC4A05z3g_FvH_4U4Q8g8J3K6XwW1E5R7y5R_zW2Lw/viewform" target="_blank" class="inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">Cadastrar Agora</a>
+                </div>
+             </div>
+        </section>
+
+        <!-- PÁGINA CONQUISTAS -->
+        <!-- INÍCIO DA ALTERAÇÃO: Seção de Conquistas redesenhada -->
+        <section id="content-conquistas" class="page-content hidden page-section">
+             <div class="container mx-auto px-4 lg:px-8">
+                <div class="text-center mb-12 scroll-animate">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Mural de Conquistas</h2>
+                    <p class="text-lg text-text-light-on-dark mt-2 max-w-3xl mx-auto">Explore Iporanga, apoie o comércio local e desbloqueie medalhas exclusivas para mostrar seu espírito aventureiro!</p>
+                    <div class="mt-4 max-w-3xl mx-auto bg-yellow-200 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md text-left" role="alert">
+                        <p class="font-bold">Atenção!</p>
+                        <p>As conquistas só podem ser desbloqueadas e validadas com parceiros oficiais cadastrados na plataforma Ipolink.</p>
+                    </div>
+                </div>
+               
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                    <!-- Coluna de Conquistas -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <h3 class="text-2xl font-bold text-highlight-yellow mb-4 text-center lg:text-left">Lista de Conquistas</h3>
+                        <!-- Conquista Item -->
+                        <div class="bg-hero-green-dark rounded-lg p-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-primary-green rounded-full h-16 w-16 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-handshake fa-2x text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg text-white">Parceiro das Antigas</p>
+                                    <p class="text-sm italic text-text-light-on-dark mb-3">"Cadastre seu comércio ainda na beta do Ipolink."</p>
+                                    <div class="accordion-trigger cursor-pointer flex items-center text-highlight-yellow font-semibold text-sm">
+                                        <span>Como desbloquear</span><i class="fas fa-chevron-down accordion-icon transition-transform ml-2 text-xs"></i>
+                                    </div>
+                                    <div class="accordion-content hidden mt-3 text-text-light-on-dark text-sm">
+                                        <ol class="list-decimal list-inside space-y-1">
+                                            <li>Ser um comerciante em Iporanga.</li>
+                                            <li>Acessar nossa página de <a href="#servicos" data-target="content-servicos" class="nav-link underline">Serviços</a> e preencher o formulário de cadastro.</li>
+                                            <li>Pronto! Você estará na vanguarda do turismo digital da cidade.</li>
+                                        </ol>
+                                        <p class="text-xs mt-2">📌 Nota: Esta tarefa pode ser feita sozinho.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Conquista Item -->
+                        <div class="bg-hero-green-dark rounded-lg p-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-primary-green rounded-full h-16 w-16 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-utensils fa-2x text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg text-white">Já pode Al Mossar?</p>
+                                    <p class="text-sm italic text-text-light-on-dark mb-3">"Almoce em um restaurante parceiro do Ipolink."</p>
+                                    <div class="accordion-trigger cursor-pointer flex items-center text-highlight-yellow font-semibold text-sm">
+                                        <span>Como desbloquear</span><i class="fas fa-chevron-down accordion-icon transition-transform ml-2 text-xs"></i>
+                                    </div>
+                                    <div class="accordion-content hidden mt-3 text-text-light-on-dark text-sm">
+                                        <ol class="list-decimal list-inside space-y-1">
+                                            <li>Escolha um restaurante na nossa seção de Serviços.</li>
+                                            <li>Tire uma foto do seu prato.</li>
+                                            <li>Poste no Instagram marcando @ipolink.site e a hashtag #AlmoçoIpolink.</li>
+                                        </ol>
+                                        <p class="text-xs mt-2">📌 Nota: Esta tarefa precisa de um parceiro Ipolink.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Conquista Item -->
+                        <div class="bg-hero-green-dark rounded-lg p-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-primary-green rounded-full h-16 w-16 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-shopping-basket fa-2x text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg text-white">Lembrança de Iporanga</p>
+                                    <p class="text-sm italic text-text-light-on-dark mb-3">"Compre um artesanato ou produto local de um parceiro."</p>
+                                    <div class="accordion-trigger cursor-pointer flex items-center text-highlight-yellow font-semibold text-sm">
+                                        <span>Como desbloquear</span><i class="fas fa-chevron-down accordion-icon transition-transform ml-2 text-xs"></i>
+                                    </div>
+                                    <div class="accordion-content hidden mt-3 text-text-light-on-dark text-sm">
+                                         <ol class="list-decimal list-inside space-y-1">
+                                            <li>Visite uma loja ou artesão na seção de Produtos.</li>
+                                            <li>Adquira uma peça que represente a cultura local.</li>
+                                            <li>Poste uma foto da sua compra marcando @ipolink.site e a hashtag #TesourosDeIporanga.</li>
+                                        </ol>
+                                         <p class="text-xs mt-2">📌 Nota: Esta tarefa precisa de um parceiro Ipolink.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Conquista Item -->
+                        <div class="bg-hero-green-dark rounded-lg p-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-primary-green rounded-full h-16 w-16 flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-mountain fa-2x text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg text-white">Desbravador de Cavernas</p>
+                                    <p class="text-sm italic text-text-light-on-dark mb-3">"Visite uma das cavernas do PETAR com um guia local."</p>
+                                    <div class="accordion-trigger cursor-pointer flex items-center text-highlight-yellow font-semibold text-sm">
+                                        <span>Como desbloquear</span><i class="fas fa-chevron-down accordion-icon transition-transform ml-2 text-xs"></i>
+                                    </div>
+                                    <div class="accordion-content hidden mt-3 text-text-light-on-dark text-sm">
+                                        <ol class="list-decimal list-inside space-y-1">
+                                            <li>Contrate um guia local credenciado (veja na seção de Serviços).</li>
+                                            <li>Tire uma foto na entrada da caverna (com segurança!).</li>
+                                            <li>Poste no Instagram marcando o guia, @ipolink.site e a hashtag #CavernasIporanga.</li>
+                                        </ol>
+                                         <p class="text-xs mt-2">📌 Nota: Esta tarefa precisa de um parceiro Ipolink (guia).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Coluna do Ranking -->
+                    <div class="lg:col-span-1">
+                        <h3 class="text-2xl font-bold text-highlight-yellow mb-4 text-center">Ranking de Exploradores</h3>
+                        <div class="bg-hero-green-dark rounded-lg p-4 space-y-3">
+                            <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">1º</span>
+                                <i class="fas fa-trophy text-yellow-400 mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=L" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Lucas M.</span>
+                                <span class="font-bold text-highlight-yellow">1250 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">2º</span>
+                                <i class="fas fa-trophy text-gray-300 mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=J" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Juliana S.</span>
+                                <span class="font-bold text-highlight-yellow">1100 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">3º</span>
+                                <i class="fas fa-trophy text-yellow-600 mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=F" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Fernando P.</span>
+                                <span class="font-bold text-highlight-yellow">980 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">4º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=C" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Carla R.</span>
+                                <span class="font-bold text-highlight-yellow">850 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">5º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=T" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Tiago A.</span>
+                                <span class="font-bold text-highlight-yellow">720 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">6º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=B" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Beatriz L.</span>
+                                <span class="font-bold text-highlight-yellow">680 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">7º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=R" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Rafael G.</span>
+                                <span class="font-bold text-highlight-yellow">550 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">8º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=M" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Mariana C.</span>
+                                <span class="font-bold text-highlight-yellow">490 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">9º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=G" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Gustavo F.</span>
+                                <span class="font-bold text-highlight-yellow">410 pts</span>
+                            </div>
+                             <!-- Item do Ranking -->
+                            <div class="flex items-center bg-main-dark-green p-2 rounded-md">
+                                <span class="font-bold text-lg w-8">10º</span>
+                                <i class="fas fa-medal text-transparent mx-2"></i>
+                                <img src="https://placehold.co/40x40/E0E0E0/2A3D2A?text=A" class="w-10 h-10 rounded-full mr-3" alt="Avatar">
+                                <span class="flex-1 font-semibold text-white">Aline V.</span>
+                                <span class="font-bold text-highlight-yellow">350 pts</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12 scroll-animate">
+                    <h3 class="text-2xl font-bold text-white">Tem uma ideia para uma nova conquista?</h3>
+                    <p class="text-text-light-on-dark mt-2">Adoramos a criatividade da comunidade! Mande sua sugestão pra gente.</p>
+                    <a href="https://instagram.com/ipolink.site" target="_blank" class="mt-4 inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-2 px-5 rounded-full">Sugerir no Instagram</a>
+                </div>
+             </div>
+        </section>
+        <!-- FIM DA ALTERAÇÃO -->
+
+        <!-- PÁGINA MURAL DE APOIO -->
+        <section id="content-apoiadores" class="page-content hidden bg-content-white text-text-strong-on-light page-section">
+             <div class="container mx-auto px-4 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary-green mb-4">Mural de Apoio</h2>
+                <p class="text-lg text-text-strong-on-light mb-10 max-w-3xl mx-auto">O Ipolink é um projeto da comunidade para a comunidade. Conheça as formas de nos ajudar a manter essa plataforma viva e crescendo.</p>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-2">Patrocinador Fixo</h3>
+                        <p>Sua marca em destaque no rodapé de TODAS as páginas do site. Visibilidade máxima e contínua.</p>
+                    </div>
+                     <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-2">Parceiro Ipolink</h3>
+                        <p>Seu logo no carrossel de parceiros na página inicial. Uma ótima forma de mostrar seu apoio ao ecossistema local.</p>
+                    </div>
+                     <div class="bg-gray-50 p-6 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-secondary-brown mb-2">Apoio Pontual</h3>
+                        <p>Destaque sua promoção ou evento na seção "Destaque da Semana" na página inicial. Impacto direto e focado.</p>
+                    </div>
+                </div>
+                 <div class="mt-10">
+                     <a href="https://instagram.com/ipolink.site" target="_blank" class="inline-block bg-primary-green hover:bg-hero-green-dark text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105">Quero ser um Apoiador</a>
+                 </div>
+             </div>
+        </section>
+
+        <!-- PÁGINA TALENTOS DA TERRA -->
+        <section id="content-talentos" class="page-content hidden page-section">
+            <div class="container mx-auto px-4 lg:px-8 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Talentos da Terra</h2>
+                <p class="text-lg text-text-light-on-dark mb-12 max-w-3xl mx-auto">Iporanga é um berço de criatividade e talento. Nesta seção, celebramos os artistas, atletas, músicos e influenciadores que levam o nome e a cultura da nossa cidade para o mundo.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-5xl mx-auto">
+                    <!-- Artesãos -->
+                    <div class="bg-hero-green-dark p-6 rounded-lg shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-paint-brush fa-3x mb-4 text-highlight-yellow"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Artesãos</h3>
+                        <p class="text-text-light-on-dark text-sm">Mãos que transformam palha, madeira e argila em arte, contando a história do Vale do Ribeira em cada peça.</p>
+                    </div>
+                    <!-- Influenciadores -->
+                    <div class="bg-hero-green-dark p-6 rounded-lg shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-camera-retro fa-3x mb-4 text-highlight-yellow"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Influenciadores</h3>
+                        <p class="text-text-light-on-dark text-sm">Criadores de conteúdo que mostram as belezas e o dia a dia de Iporanga, inspirando visitantes e moradores.</p>
+                    </div>
+                    <!-- Atletas -->
+                    <div class="bg-hero-green-dark p-6 rounded-lg shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-running fa-3x mb-4 text-highlight-yellow"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Atletas</h3>
+                        <p class="text-text-light-on-dark text-sm">Guerreiros do esporte que representam Iporanga com garra em competições de canoagem, corrida e mais.</p>
+                    </div>
+                    <!-- Músicos -->
+                    <div class="bg-hero-green-dark p-6 rounded-lg shadow-lg flex flex-col items-center text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <i class="fas fa-guitar fa-3x mb-4 text-highlight-yellow"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">Músicos</h3>
+                        <p class="text-text-light-on-dark text-sm">Artistas que traduzem a alma da nossa terra em melodias, do sertanejo raiz ao som autoral que ecoa pelos vales.</p>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-white">Conhece alguém que deveria estar aqui?</h3>
+                    <p class="text-text-light-on-dark mt-2">Sua indicação é muito importante para nós!</p>
+                    <a href="https://instagram.com/ipolink.site" target="_blank" class="mt-4 inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-3 px-6 rounded-full transition-transform transform hover:scale-105">Sugerir um Talento</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA DÚVIDAS? -->
+        <section id="content-duvidas" class="page-content hidden bg-content-white text-text-strong-on-light page-section">
+            <div class="container mx-auto px-4 lg:px-8">
+                 <div class="max-w-3xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary-green mb-8 text-center">Dúvidas?</h2>
+                    <div class="space-y-6 text-center">
+                        <div>
+                            <h3 class="text-2xl font-bold text-secondary-brown mb-2">O que é o Ipolink?</h3>
+                            <p>O Ipolink é uma plataforma digital de ecossistema turístico para Iporanga-SP. Nossa missão é conectar turistas diretamente com a alma da cidade: seus serviços, sua cultura, sua natureza e seus talentos locais, fortalecendo a economia e oferecendo uma experiência autêntica.</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-secondary-brown mb-2">Quem está por trás do projeto?</h3>
+                            <p>O Ipolink foi idealizado e é mantido por um morador local apaixonado por Iporanga e tecnologia, com o objetivo de dar visibilidade a quem realmente faz o turismo acontecer e criar uma ferramenta útil para visitantes e para a própria comunidade.</p>
+                        </div>
+                    </div>
+                     <div class="text-center mt-10">
+                         <a href="https://instagram.com/ipolink.site" target="_blank" class="inline-block bg-primary-green hover:bg-hero-green-dark text-white font-bold py-3 px-8 rounded-full">Fale Conosco no Instagram</a>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- PÁGINA TELEFONES ÚTEIS -->
+        <section id="content-telefones" class="page-content hidden page-section">
+             <div class="container mx-auto px-4 lg:px-8">
+                 <div class="text-center mb-8 scroll-animate">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white">Telefones Úteis</h2>
+                </div>
+                <div class="max-w-xl mx-auto mb-8 scroll-animate">
+                    <input type="text" id="search-telefones" placeholder="Pesquisar por nome ou serviço..." class="w-full p-3 rounded-lg bg-hero-green-dark border-2 border-primary-green focus:border-highlight-yellow focus:ring-highlight-yellow text-white placeholder-text-light-on-dark">
+                </div>
+                 <div class="max-w-xl mx-auto bg-hero-green-dark p-6 rounded-lg shadow-lg scroll-animate space-y-6">
+                    <!-- Categoria Emergência -->
+                    <div class="telefone-categoria">
+                        <h3 class="text-2xl font-bold text-highlight-yellow mb-3 text-center">🚨 Emergência</h3>
+                        <div class="space-y-2">
+                            <div class="contato-item"><p class="font-semibold text-white">Delegacia de Polícia</p><p class="text-text-light-on-dark">(15) 3556-1156</p></div>
+                        </div>
+                    </div>
+                    <!-- Categoria Saúde -->
+                     <div class="telefone-categoria">
+                        <h3 class="text-2xl font-bold text-highlight-yellow mb-3 text-center">❤️ Saúde</h3>
+                         <div class="space-y-2">
+                            <div class="contato-item"><p class="font-semibold text-white">UBS (Unidade Básica de Saúde)</p><p class="text-text-light-on-dark">(15) 3556-1584</p></div>
+                        </div>
+                    </div>
+                     <!-- Categoria Serviços Públicos -->
+                     <div class="telefone-categoria">
+                        <h3 class="text-2xl font-bold text-highlight-yellow mb-3 text-center">🏢 Serviços Públicos</h3>
+                         <div class="space-y-2">
+                            <div class="contato-item"><p class="font-semibold text-white">Prefeitura Municipal</p><p class="text-text-light-on-dark">(15) 3656-9830</p></div>
+                        </div>
+                    </div>
+                    <!-- Categoria Turismo -->
+                     <div class="telefone-categoria">
+                        <h3 class="text-2xl font-bold text-highlight-yellow mb-3 text-center">🌳 Turismo</h3>
+                        <div class="contato-item"><p class="font-semibold text-white">PETAR (Administração)</p><p class="text-text-light-on-dark">(15) 3552-1875</p></div>
+                    </div>
+                 </div>
+                 <div class="max-w-xl mx-auto mt-8 text-center space-x-4">
+                     <a href="https://instagram.com/ipolink.site" target="_blank" class="bg-blue-500 text-white py-2 px-4 rounded-lg text-sm"><i class="fas fa-plus-circle"></i> Sugerir um Contato</a>
+                     <a href="https://instagram.com/ipolink.site" target="_blank" class="bg-red-500 text-white py-2 px-4 rounded-lg text-sm"><i class="fas fa-exclamation-triangle"></i> Reportar um Erro</a>
+                 </div>
+             </div>
+        </section>
+    </main>
+
+    <footer class="bg-text-strong-on-light text-text-light-on-dark pt-12 pb-8" id="site-footer">
+        <div class="container mx-auto px-4 lg:px-8">
+            <!-- 1. Seção de Patrocínio Principal -->
+            <div class="border-b border-gray-700 pb-8 mb-8 text-center">
+                <h4 class="text-sm uppercase tracking-widest text-gray-400 mb-4">Oferecimento:</h4>
+                <div class="h-16 flex items-center justify-center">
+                    <p class="text-gray-500">Espaço para o Patrocinador Fixo</p>
+                </div>
+            </div>
+
+            <!-- 2. Grade Principal -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+                <!-- Coluna 1: Ipolink -->
+                <div>
+                    <h4 class="font-poppins text-xl font-bold mb-2 inline-block"><span class="text-secondary-brown">ipo</span><span class="text-primary-green">link</span></h4>
+                    <p class="text-sm text-gray-400 mb-4">Conectando você ao coração de Iporanga-SP. Explore, descubra e apaixone-se.</p>
+                    <a href="https://instagram.com/ipolink.site" target="_blank" class="text-2xl text-text-light-on-dark hover:text-primary-green"><i class="fab fa-instagram"></i></a>
+                </div>
+                <!-- Coluna 2: Navegue -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 font-poppins">Navegue</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#inicio" data-target="content-explorar" class="nav-link inline-block text-gray-400 hover:text-white">Início</a></li>
+                        <li><a href="#conheca-iporanga" data-target="content-conheca-iporanga" class="nav-link inline-block text-gray-400 hover:text-white">Conheça Iporanga</a></li>
+                        <li><a href="#servicos" data-target="content-servicos" class="nav-link inline-block text-gray-400 hover:text-white">Serviços Locais</a></li>
+                        <li><a href="#conquistas" data-target="content-conquistas" class="nav-link inline-block text-gray-400 hover:text-white">Conquistas</a></li>
+                    </ul>
+                </div>
+                <!-- Coluna 3: Contato -->
+                 <div>
+                    <h4 class="font-bold text-lg mb-4 font-poppins">Contato</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center justify-center"><i class="fas fa-envelope mr-2 text-primary-green"></i> <a href="mailto:ipolink.site@gmail.com" class="hover:text-white">ipolink.site@gmail.com</a></li>
+                        <li class="flex items-center justify-center"><i class="fas fa-map-marker-alt mr-2 text-primary-green"></i> Iporanga - SP</li>
+                    </ul>
+                </div>
+                 <!-- Coluna 4: Apoie -->
+                <div>
+                    <h4 class="font-bold text-lg mb-4 font-poppins">Apoie o Projeto</h4>
+                     <p class="text-sm text-gray-400 mb-4">Ajude a manter esta plataforma viva e a fortalecer nossa comunidade.</p>
+                     <a href="#apoio" data-target="content-apoiadores" class="nav-link inline-block bg-highlight-yellow hover:bg-yellow-500 text-text-strong-on-light font-bold py-2 px-4 rounded-full text-sm">Quero Apoiar</a>
+                </div>
+            </div>
+
+            <!-- 3. Barra de Copyright -->
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-xs text-gray-500">
+                <p>© <span id="currentYear"></span> Ipolink. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const allNavLinks = document.querySelectorAll('.nav-link');
+            const pageContents = document.querySelectorAll('.page-content');
+            const hamburgerMenu = document.getElementById('hamburger-menu');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const moreMenuButton = document.getElementById('more-menu-button');
+            const moreMenuDropdown = document.getElementById('more-menu-dropdown');
+            const moreMenuIcon = document.getElementById('more-menu-icon');
+            const header = document.getElementById('header');
+            const currentYearSpan = document.getElementById('currentYear');
+            const searchTelefonesInput = document.getElementById('search-telefones');
+            const scrollers = document.querySelectorAll(".scroller");
+           
+            function showContent(targetId) {
+                pageContents.forEach(content => {
+                    content.id === targetId ? content.classList.remove('hidden') : content.classList.add('hidden');
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            allNavLinks.forEach(link => {
+                link.addEventListener('click', (event) => {
+                    const targetId = link.dataset.target;
+                    if (targetId) {
+                        event.preventDefault();
+                        showContent(targetId);
+                       
+                        if (moreMenuDropdown && !moreMenuDropdown.classList.contains('hidden')) {
+                            moreMenuDropdown.classList.add('hidden');
+                            moreMenuIcon.classList.remove('rotate-180');
+                        }
+                        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                            mobileMenu.classList.add('hidden');
+                            hamburgerMenu.querySelector('i').classList.replace('fa-times', 'fa-bars');
+                        }
+                    }
+                });
+            });
+
+            if (hamburgerMenu) {
+                hamburgerMenu.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                    hamburgerMenu.querySelector('i').classList.toggle('fa-bars');
+                    hamburgerMenu.querySelector('i').classList.toggle('fa-times');
+                });
+            }
+
+            if (moreMenuButton) {
+                moreMenuButton.addEventListener('click', (event) => {
+                    event.stopPropagation();
+                    moreMenuDropdown.classList.toggle('hidden');
+                    moreMenuIcon.classList.toggle('rotate-180');
+                });
+            }
+
+            window.addEventListener('click', (event) => {
+                if (moreMenuDropdown && !moreMenuDropdown.classList.contains('hidden') && !document.getElementById('more-menu-container').contains(event.target)) {
+                    moreMenuDropdown.classList.add('hidden');
+                    moreMenuIcon.classList.remove('rotate-180');
+                }
+            });
+
+            document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const content = trigger.nextElementSibling;
+                    const icon = trigger.querySelector('.accordion-icon');
+                    const isHidden = content.classList.contains('hidden');
+
+                    if (isHidden) {
+                        content.classList.remove('hidden');
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        icon.classList.add('rotate-180');
+                    } else {
+                        content.style.maxHeight = null;
+                        icon.classList.remove('rotate-180');
+                        setTimeout(() => content.classList.add('hidden'), 300);
+                    }
+                });
+            });
+
+            const scrollElements = document.querySelectorAll('.scroll-animate');
+            const handleScrollAnimation = () => {
+                scrollElements.forEach(el => {
+                    if (el.getBoundingClientRect().top <= (window.innerHeight || document.documentElement.clientHeight) / 1.1) {
+                        el.classList.add('is-visible');
+                    }
+                });
+            };
+            window.addEventListener('scroll', handleScrollAnimation);
+            handleScrollAnimation();
+
+            if (header) {
+                window.addEventListener('scroll', () => {
+                    if (window.scrollY > 50) {
+                        header.classList.add('py-2', 'shadow-lg');
+                        header.classList.remove('py-4');
+                    } else {
+                        header.classList.add('py-4');
+                        header.classList.remove('py-2', 'shadow-lg');
+                    }
+                });
+            }
+
+            if (currentYearSpan) {
+                currentYearSpan.textContent = new Date().getFullYear();
+            }
+
+            if (searchTelefonesInput) {
+                searchTelefonesInput.addEventListener('input', () => {
+                    const searchTerm = searchTelefonesInput.value.toLowerCase();
+                    document.querySelectorAll('.telefone-categoria').forEach(categoria => {
+                        let categoriaVisivel = false;
+                        categoria.querySelectorAll('.contato-item').forEach(contato => {
+                            const match = contato.textContent.toLowerCase().includes(searchTerm);
+                            contato.style.display = match ? '' : 'none';
+                            if (match) categoriaVisivel = true;
+                        });
+                        categoria.style.display = categoriaVisivel ? '' : 'none';
+                    });
+                });
+            }
+
+            function addAnimation() {
+                scrollers.forEach(scroller => {
+                    scroller.setAttribute("data-animated", "true");
+                    const scrollerInner = scroller.querySelector(".scroller-inner");
+                    Array.from(scrollerInner.children).forEach(item => {
+                        const duplicatedItem = item.cloneNode(true);
+                        duplicatedItem.setAttribute("aria-hidden", true);
+                        scrollerInner.appendChild(duplicatedItem);
+                    });
+                });
+            }
+            if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                addAnimation();
+            }
+
+            const readMoreBtn = document.getElementById('read-more-caves-btn');
+            const cavesGuideContent = document.getElementById('caves-guide-content');
+            if(readMoreBtn && cavesGuideContent) {
+                readMoreBtn.addEventListener('click', () => {
+                    const isHidden = cavesGuideContent.classList.contains('hidden');
+                    if (isHidden) {
+                        cavesGuideContent.classList.remove('hidden');
+                        setTimeout(() => {
+                            cavesGuideContent.style.maxHeight = cavesGuideContent.scrollHeight + 'px';
+                            cavesGuideContent.style.opacity = '1';
+                        }, 10);
+                        readMoreBtn.innerHTML = '<i class="fas fa-book mr-2"></i> Ocultar Guia';
+                    } else {
+                        cavesGuideContent.style.maxHeight = '0';
+                        cavesGuideContent.style.opacity = '0';
+                        setTimeout(() => {
+                            cavesGuideContent.classList.add('hidden');
+                        }, 700); 
+                        readMoreBtn.innerHTML = '<i class="fas fa-book-open mr-2"></i> Ler Guia Completo das Cavernas';
+                    }
+                });
+            }
+
+            const servicosSelecao = document.getElementById('servicos-selecao');
+            const btnEstabelecimentos = document.getElementById('btn-estabelecimentos');
+            const contentEstabelecimentos = document.getElementById('content-estabelecimentos');
+            const btnGuias = document.getElementById('btn-guias');
+            const contentGuias = document.getElementById('content-guias');
+            const btnVoltar1 = document.getElementById('btn-voltar-servicos-1');
+            const btnVoltar2 = document.getElementById('btn-voltar-servicos-2');
+
+            if(btnEstabelecimentos) {
+                btnEstabelecimentos.addEventListener('click', () => {
+                    servicosSelecao.classList.add('hidden');
+                    contentEstabelecimentos.classList.remove('hidden');
+                });
+            }
+            if(btnGuias) {
+                btnGuias.addEventListener('click', () => {
+                    servicosSelecao.classList.add('hidden');
+                    contentGuias.classList.remove('hidden');
+                });
+            }
+            if(btnVoltar1) {
+                btnVoltar1.addEventListener('click', () => {
+                    contentEstabelecimentos.classList.add('hidden');
+                    servicosSelecao.classList.remove('hidden');
+                });
+            }
+            if(btnVoltar2) {
+                btnVoltar2.addEventListener('click', () => {
+                    contentGuias.classList.add('hidden');
+                    servicosSelecao.classList.remove('hidden');
+                });
+            }
+
+            showContent('content-explorar');
+        });
+    </script>
+</body>
+</html>
